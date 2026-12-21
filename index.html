@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teejay's Café — Ikeja, Lagos</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="#hero" class="brand">TEEJAY's Café</a>
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#specials">Specials</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#find">Find Us</a>
+      <a class="cta" href="#book">Book a Table</a>
+    </div>
+  </nav>
+
+  <header id="hero">
+    <h1>Teejay's Café</h1>
+    <p class="tagline">WELCOME TO TEEJAY'S CAFÉ • IKEJA, LAGOS</p>
+    <p id="open"></p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-hero">Explore Menu</a>
+      <a href="#book" class="btn-hero-outline">Reserve a Table</a>
+    </div>
+  </header>
+
+  <p class="social-bar">Follow us on <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a> • Call to order: <strong><a href="tel:08005550100">0800 555 0100</a></strong></p>
+
+  <section class="card" id="story">
+    <h2>Our History</h2>
+    <p>Born from a simple love for slow mornings and honest coffee, Teejay’s Café started with a single goal: to build a warm, industrial-chic space where the Ikeja neighborhood could pause and connect. Inspired by the timeless tradition of classic coffeehouses, we blend craft roasting with a laid-back atmosphere that feels just like home.</p>
+    <div class="vision-mission-grid">
+      <div class="vm-box">
+        <h3>Vision</h3>
+        <h4>To be the neighborhood’s favorite daily ritual—a welcoming third place where great coffee sparks genuine connection.</h4>
+      </div>
+      <div class="vm-box">
+        <h3>Mission</h3>
+        <h4>To serve ethically sourced, expertly brewed coffee and fresh local bites with warmth, consistency, and care in every cup.</h4>
+      </div>
+    </div>
+    <img src="https://www.w3schools.com/w3images/coffeehouse.jpg" alt="Teejay's Café warm wooden tables and interior" class="story-banner">
+  </section>
+
+  <section class="card" id="specials">
+    <h2>Today's Specials</h2>
+    <div class="special-grid">
+      <div class="special-item">
+        <img src="https://www.w3schools.com/w3images/salmon.jpg" alt="Smoky Jollof Rice & Grilled Special">
+        <div class="special-info">
+          <span class="badge-hot">Chef's Pick</span>
+          <h3>Smoky Jollof Rice</h3>
+          <p class="price-row"><del>₦500</del> <ins>₦450</ins></p>
+          <p>Rich, party-style smoky Jollof served fresh every afternoon.</p>
+          <button type="button" class="btn-add" onclick="addToOrder('Smoky Jollof Rice (Special)', 450)">+ Add to Order</button>
+        </div>
+      </div>
+      <div class="special-item">
+        <img src="https://www.w3schools.com/w3images/cherries.jpg" alt="Freshly baked cherry croissant">
+        <div class="special-info">
+          <span class="badge-hot">Sells Out Fast</span>
+          <h3>Cherry Croissant</h3>
+          <p class="price-row"><ins>₦150</ins></p>
+          <p>Try our <mark><em>cherry croissant</em></mark>—flaky, warm, and baked fresh every morning.</p>
+          <button type="button" class="btn-add" onclick="addToOrder('Cherry Croissant', 150)">+ Add to Order</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="menu">
+    <h2>Café Menu</h2>
+    <table>
+      <thead><tr><th>Item</th><th>Price</th><th>Order</th></tr></thead>
+      <tbody>
+        <tr><td>Espresso</td><td>₦300</td><td><button type="button" class="btn-table-add" onclick="addToOrder('Espresso', 300)">+ Add</button></td></tr>
+        <tr><td>Cappuccino <span class="tag vegan">Vegan</span></td><td>₦350</td><td><button type="button" class="btn-table-add" onclick="addToOrder('Cappuccino (Vegan)', 350)">+ Add</button></td></tr>
+        <tr><td>Butter Croissant</td><td>₦250</td><td><button type="button" class="btn-table-add" onclick="addToOrder('Butter Croissant', 250)">+ Add</button></td></tr>
+        <tr><td>Pancake Stack <span class="tag">New</span></td><td>₦500</td><td><button type="button" class="btn-table-add" onclick="addToOrder('Pancake Stack', 500)">+ Add</button></td></tr>
+        <tr><td>Cherry Croissant <span class="tag">New</span></td><td>₦150</td><td><button type="button" class="btn-table-add" onclick="addToOrder('Cherry Croissant', 150)">+ Add</button></td></tr>
+        <tr><td>Club Sandwich</td><td>₦450</td><td><button type="button" class="btn-table-add" onclick="addToOrder('Club Sandwich', 450)">+ Add</button></td></tr>
+      </tbody>
+    </table>
+
+    <div id="order-tray" class="order-tray">
+      <div class="order-header">
+        <h3>Your Order Tray (<span id="order-count">0</span> items)</h3>
+        <button type="button" class="btn-clear" onclick="clearOrder()">Clear</button>
+      </div>
+      <ul id="order-list"></ul>
+      <div class="order-footer">
+        <strong>Total: ₦<span id="order-total">0</span></strong>
+        <button type="button" class="btn-primary" onclick="placeOrder()">Place Pickup Order</button>
+      </div>
+    </div>
+
+    <h3 id="gallery" class="gallery-heading">Fresh From Our Kitchen</h3>
+    <div class="photo-gallery">
+      <figure onclick="openLightbox(this)"><img src="https://www.w3schools.com/w3images/croissant.jpg" alt="Freshly baked golden croissants"><figcaption>Morning Croissants</figcaption></figure>
+      <figure onclick="openLightbox(this)"><img src="https://www.w3schools.com/w3images/sandwich.jpg" alt="Toasted club sandwich"><figcaption>Toasted Club Sandwich</figcaption></figure>
+      <figure onclick="openLightbox(this)"><img src="https://www.w3schools.com/w3images/popsicle.jpg" alt="Berry cream popsicle treat"><figcaption>Berry Cream Treat</figcaption></figure>
+      <figure onclick="openLightbox(this)"><img src="https://www.w3schools.com/w3images/coffeeshop.jpg" alt="Cozy espresso bar seating"><figcaption>Our Ikeja Lounge</figcaption></figure>
+      <figure onclick="openLightbox(this)"><img src="https://www.w3schools.com/w3images/wine.jpg" alt="Breakfast table setting"><figcaption>Sunday Brunch Table</figcaption></figure>
+      <figure onclick="openLightbox(this)"><img src="https://www.w3schools.com/w3images/cherries.jpg" alt="Artisan dessert plate"><figcaption>House Desserts</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What Guests Say</h2>
+    <blockquote>“The best pancakes I have ever had. I come back every Sunday!”</blockquote>
+    <p class="reviewer">— Sam, from <cite>The Food Blog</cite></p>
+    <blockquote>“Services rendered were impressive, and the atmosphere in Ikeja is unmatched.”</blockquote>
+    <p class="reviewer">— Folarin</p>
+  </section>
+
+  <section class="card">
+    <h2 id="hours">Opening Hours</h2>
+    <dl>
+      <dt>Monday to Friday</dt><dd>07:00 – 17:00</dd>
+      <dt>Saturday and Sunday</dt><dd>08:00 – 15:00</dd>
+    </dl>
+  </section>
+
+  <section class="card" id="book">
+    <h2>Book a Table</h2>
+    <form class="booking-form" onsubmit="handleBooking(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="guest-name">Your Name</label>
+          <input type="text" id="guest-name" placeholder="e.g. Tunde Bakare" required>
+        </div>
+        <div class="form-group">
+          <label for="guest-count">Guests</label>
+          <select id="guest-count">
+            <option value="1 Person">1 Person</option>
+            <option value="2 People" selected>2 People</option>
+            <option value="4 People">4 People</option>
+            <option value="6+ People">6+ People</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="booking-date">Date</label>
+          <input type="date" id="booking-date" required>
+        </div>
+        <div class="form-group">
+          <label for="booking-time">Time</label>
+          <input type="time" id="booking-time" min="07:00" max="17:00" value="10:00" required>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary">Confirm Reservation</button>
+    </form>
+    <p id="booking-status" class="booking-status"></p>
+  </section>
+
+  <section class="card">
+    <h2 id="find">Find Us</h2>
+    <p class="location-subtitle">Ikeja, Lagos, Nigeria</p>
+    <iframe src="https://www.google.com/maps?q=Ikeja,Lagos&output=embed" title="Map to Teejay's Café in Ikeja, Lagos" loading="lazy"></iframe>
+    <a href="https://www.google.com/maps/search/?api=1&query=Ikeja+Lagos" target="_blank" rel="noopener noreferrer" class="btn-directions">Get Directions in Google Maps ↗</a>
+  </section>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" alt="Preview">
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const hoursFor = day => (day === 0 || day === 6) ? ['08:00', '15:00'] : ['07:00', '17:00'];
+    // Current date and time in Lagos, whatever the visitor's time zone
+    const lagosNow = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Lagos' }));
+    const pad = n => String(n).padStart(2, '0');
+    const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+    function showOpenStatus() {
+      const now = lagosNow();
+      const [open, close] = hoursFor(now.getDay());
+      const time = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      $('open').textContent = time >= open && time < close
+        ? `🟢 Open now until ${close}`
+        : '🔴 Closed right now';
+    }
+
+    let order = [];
+
+    function addToOrder(name, price) {
+      order.push({ name, price });
+      renderOrder();
+    }
+
+    function clearOrder() {
+      order = [];
+      renderOrder();
+    }
+
